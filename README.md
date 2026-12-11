@@ -18,28 +18,20 @@ You can also open `index.html` directly, but using the local server is recommend
 
 ## Publish at FarbodFarjadi.github.io
 
-The GitHub account is `FarbodFarjadi`. To publish at the free GitHub Pages address `https://farbodfarjadi.github.io/`, the repository must be named exactly `FarbodFarjadi.github.io` and be public (GitHub Free Pages supports public repositories).
+The site files have been uploaded to the public repository [FarbodFarjadi/FarbodFarjadi.github.io](https://github.com/FarbodFarjadi/FarbodFarjadi.github.io). The repository name is the GitHub Pages user-site name, so its free address is `https://farbodfarjadi.github.io/`.
 
-1. In GitHub, create a **public** repository named `FarbodFarjadi.github.io` under the `FarbodFarjadi` account. Do not add a README, license, or `.gitignore` during creation; this project already has its files.
-2. In VS Code, open **Terminal → New Terminal** in this project folder and publish the files with Git. If this is the first commit in this folder, run:
+One-time activation is still needed in GitHub:
 
-   ```sh
-   git add README.md index.html styles.css app.js
-   git commit -m "Build polymer lookup site"
-   git remote add origin https://github.com/FarbodFarjadi/FarbodFarjadi.github.io.git
-   git push -u origin main
-   ```
+1. Sign in to the `FarbodFarjadi` GitHub account and open [the repository's Pages settings](https://github.com/FarbodFarjadi/FarbodFarjadi.github.io/settings/pages).
+2. Under **Build and deployment**, choose **Deploy from a branch**.
+3. Select branch **main** and folder **/(root)**, then click **Save**.
+4. Wait for GitHub Pages to finish publishing. The Pages settings screen shows the deployment status and the live URL, `https://farbodfarjadi.github.io/`.
 
-   If Git says `origin` already exists, skip the `git remote add` line. Future edits only need `git add <changed-files>`, `git commit -m "Describe the change"`, and `git push`.
-3. On GitHub, open the new repository and go to **Settings → Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**. Choose branch **main** and folder **/(root)**, then click **Save**.
-5. Wait for the Pages status to show that the site is live, then open **https://farbodfarjadi.github.io/**. The first deployment may take a few minutes. The project files stay in the repository root.
-
-This GitHub-provided address and static hosting are free; it is not a separately purchased custom domain. A custom domain such as `www.example.com` normally requires buying that domain. Making the repository public also makes its source code public. The site itself costs nothing to host and needs no build step or server.
+This GitHub-provided address and static hosting are free; it is not a separately purchased custom domain. A custom domain such as `www.example.com` normally requires buying that domain. The repository is public, so its source code is public too. This static site needs no build step or server.
 
 ## Google Search
 
-Google may discover the public site automatically, but inclusion and ranking are not guaranteed. After the first deployment, open [Google Search Console](https://search.google.com/search-console/about), add the URL-prefix property `https://farbodfarjadi.github.io/`, complete the verification instructions, and use **URL Inspection → Request indexing** for the home page. Crawling may take days or weeks. Search Console is free.
+Google may discover the site automatically, but inclusion and ranking are not guaranteed. After the site is live, open [Google Search Console](https://search.google.com/search-console/about), add the URL-prefix property `https://farbodfarjadi.github.io/`, and complete its verification steps. Then submit `https://farbodfarjadi.github.io/sitemap.xml` under **Sitemaps** and use **URL Inspection → Request indexing** for the home page. Crawling may take days or weeks. Search Console is free.
 
 The polymer details are generated in the browser after a visitor searches, so Google may index the home page without indexing each polymer result as a separate search landing page. The current site has no distinct URL per polymer.
 
@@ -47,12 +39,13 @@ The polymer details are generated in the browser after a visitor searches, so Go
 
 - **Change the text or page structure:** edit `index.html` in VS Code.
 - **Change colors, spacing, typography, or layout:** edit `styles.css`.
-- **Add or edit a polymer:** edit the `POLYMERS` array near the top of `app.js`. Copy one record and update its `id` (unique), `name`, `short`, `aliases`, `category`, formula, repeat unit, monomers, route, price, and `wikiTitle`. Use `commodity`, `engineering`, or `specialty` for `category`.
+- **Add or edit a polymer:** edit the `POLYMERS` array near the top of `app.js`. Copy one record and update its unique `id`, `name`, `short`, `aliases`, `category`, formula, repeat unit, monomers, route, price, and `wikiTitle`. Use `commodity`, `engineering`, or `specialty` for `category`.
 - **Update price estimates:** edit that polymer record's `price` and `priceNote` in `app.js`. These are manually maintained estimate bands, not live prices.
 - **Preview changes:** run `python3 -m http.server 8000` in the VS Code terminal and open `http://localhost:8000/`.
-- **Publish changes:** commit and push to the `main` branch; GitHub Pages republishes from the repository root automatically. You can monitor progress at **Repository → Actions** or **Settings → Pages**.
+- **Publish from VS Code:** in the project folder's terminal, stage changed files, commit, then push to `main`. Example: `git add app.js && git commit -m "Update polymer data" && git push`. GitHub Pages republishes automatically after the push.
 - **Edit without Git commands:** on GitHub, open a file, click the pencil icon, make the edit, and commit it to `main`; Pages will publish that commit too.
-- **Undo a published change:** use the repository's commit history to revert the commit, or restore the earlier file contents, then commit and push again.
+- **Monitor publishing:** open the repository's **Actions** tab or **Settings → Pages**.
+- **Undo a change:** revert its commit in the repository history or restore the earlier file contents, then commit and push again.
 
 The live Wikipedia overview and outbound research/supplier searches need an internet connection.
 
