@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4ed">
+  <meta name="description" content="Look up a polymer's repeat unit, formula, polymerization route, and indicative resin price.">
+  <title>Repeat Unit — Polymer Lookup</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to polymer search</a>
+  <header class="site-header">
+    <a class="brand" href="#main" aria-label="Repeat Unit home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+      <span class="brand-name">repeat<span>/</span>unit</span>
+    </a>
+    <span class="header-label">POLYMER CHEMISTRY / LOOKUP</span>
+  </header>
+
+  <main id="main" class="search-page">
+    <section class="search-stage" aria-labelledby="page-title">
+      <p class="eyebrow">A SMALL FIELD GUIDE TO BIG MOLECULES</p>
+      <h1 id="page-title">A polymer,<br><em>decoded.</em></h1>
+      <p class="intro">Look up a polymer by name or abbreviation.</p>
+      <form id="searchForm" class="search-form" role="search">
+        <label class="visually-hidden" for="polymerSearch">Search for a polymer</label>
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="polymerSearch" name="polymer" type="search" autocomplete="off" required placeholder="Enter a polymer name or abbreviation">
+        <button type="submit" class="search-button">Search <span aria-hidden="true">↗</span></button>
+      </form>
+      <p class="search-hint">Formula, repeating unit, synthesis route, and price estimate.</p>
+    </section>
+
+    <section id="resultPanel" class="result-panel" aria-label="Polymer search result" aria-live="polite" hidden>
+      <div id="detailPanel" class="detail-panel"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span class="footer-mark">repeat<span>/</span>unit</span>
+    <p>Study references only · Verify structures and current prices with primary sources.</p>
+  </footer>
+</body>
+</html>
