@@ -3,44 +3,280 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f4ed">
-  <meta name="description" content="Look up a polymer's repeat unit, formula, polymerization route, and indicative resin price.">
-  <title>Repeat Unit — Polymer Lookup</title>
+  <meta name="theme-color" content="#123B36">
+  <title>CrossLinked — chemistry, weekly</title>
+  <meta name="description" content="CrossLinked is a weekly chemistry journal on polymer science, organic chemistry and applied chemistry, written by a group of friends and occasional guests.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CrossLinked — chemistry, weekly">
+  <meta property="og:description" content="Weekly writing on polymer science, organic chemistry and applied chemistry.">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23123B36'/%3E%3Cg fill='none' stroke='%23A9CDB8' stroke-width='1.6'%3E%3Cpath d='M5 11c5 0 5 10 10 10s5-10 10-10'/%3E%3Cpath d='M5 21c5 0 5-10 10-10s5 10 10 10'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%23E4EEEA'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
+  <script src="assets/marked.min.js" defer></script>
+  <script src="posts/posts.js" defer></script>
   <script src="app.js" defer></script>
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to polymer search</a>
-  <header class="site-header">
-    <a class="brand" href="#main" aria-label="Repeat Unit home">
-      <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
-      <span class="brand-name">repeat<span>/</span>unit</span>
-    </a>
-    <span class="header-label">POLYMER CHEMISTRY / LOOKUP</span>
+<body data-page="explore">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="#/explore" aria-label="CrossLinked, go to Explore">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <g class="brand-chains">
+            <path d="M6 13 C13 13, 13 27, 20 27 S27 13, 34 13" />
+            <path d="M6 27 C13 27, 13 13, 20 13 S27 27, 34 27" />
+            <line class="brand-link" x1="20" y1="13" x2="20" y2="27" />
+          </g>
+          <circle class="brand-node" cx="20" cy="20" r="1.9" />
+        </svg>
+        <span class="brand-name">Cross<span class="brand-slash">/</span>Linked</span>
+      </a>
+
+      <nav class="site-nav" id="siteNav" aria-label="Main navigation">
+        <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+        <a class="nav-link" href="#/explore" data-nav="explore">Explore</a>
+        <a class="nav-link" href="#/network" data-nav="network">The Network</a>
+        <a class="nav-link" href="#/bond" data-nav="bond">Bond With Us</a>
+      </nav>
+
+      <div class="header-tools">
+        <button class="tool-button search-toggle" type="button" id="searchToggle" aria-expanded="false" aria-controls="searchOverlay">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><line x1="12.8" y1="12.8" x2="17" y2="17"/></svg>
+          <span class="tool-label">Search</span>
+          <kbd class="tool-kbd" aria-hidden="true">⌘K</kbd>
+        </button>
+        <button class="menu-toggle" type="button" id="menuToggle" aria-expanded="false" aria-controls="siteNav">
+          <span></span><span></span>
+          <span class="visually-hidden">Menu</span>
+        </button>
+      </div>
+    </div>
   </header>
 
-  <main id="main" class="search-page">
-    <section class="search-stage" aria-labelledby="page-title">
-      <p class="eyebrow">A SMALL FIELD GUIDE TO BIG MOLECULES</p>
-      <h1 id="page-title">A polymer,<br><em>decoded.</em></h1>
-      <p class="intro">Look up a polymer by name or abbreviation.</p>
-      <form id="searchForm" class="search-form" role="search">
-        <label class="visually-hidden" for="polymerSearch">Search for a polymer</label>
-        <span class="search-icon" aria-hidden="true">⌕</span>
-        <input id="polymerSearch" name="polymer" type="search" autocomplete="off" required placeholder="Enter a polymer name or abbreviation">
-        <button type="submit" class="search-button">Search <span aria-hidden="true">↗</span></button>
-      </form>
-      <p class="search-hint">Formula, repeating unit, synthesis route, and price estimate.</p>
+  <!-- COMMAND PALETTE -->
+  <div class="palette" id="searchOverlay" hidden>
+    <div class="palette-scrim" data-palette-close></div>
+    <div class="palette-panel" role="dialog" aria-modal="true" aria-label="Search the journal">
+      <div class="palette-field">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><line x1="12.8" y1="12.8" x2="17" y2="17"/></svg>
+        <label class="visually-hidden" for="searchInput">Search posts</label>
+        <input id="searchInput" type="text" autocomplete="off" spellcheck="false" placeholder="Search titles, topics, writers, polymers…" aria-describedby="paletteHint">
+        <button class="palette-esc" type="button" data-palette-close aria-label="Close search">Esc</button>
+      </div>
+      <div class="palette-body">
+        <p class="palette-group-label" id="paletteGroupLabel">Recent</p>
+        <ul class="palette-results" id="paletteResults" role="listbox" aria-label="Search results"></ul>
+        <p class="palette-empty" id="paletteEmpty" hidden>No matches. Try "gel point", "DSC", or a writer's name.</p>
+      </div>
+      <p class="palette-hint" id="paletteHint">
+        <kbd>↑</kbd><kbd>↓</kbd> to move · <kbd>↵</kbd> to open · <kbd>Esc</kbd> to close
+      </p>
+    </div>
+  </div>
+
+  <main id="main" class="site-main" tabindex="-1">
+    <noscript>
+      <div class="notice">
+        <h2>JavaScript is turned off</h2>
+        <p>CrossLinked reads its articles from the <code>posts/</code> folder when the page loads, which needs JavaScript. Turn it on to browse, or read the Markdown files directly in that folder.</p>
+      </div>
+    </noscript>
+
+    <!-- ============ EXPLORE ============ -->
+    <section class="page" data-page="explore" hidden>
+      <header class="masthead">
+        <div class="masthead-copy">
+          <p class="kicker"><span class="kicker-dot"></span>Chemistry, weekly · Issue <span id="issueNumber">07</span></p>
+          <h1 class="masthead-title">A network of<br><em>new ideas.</em></h1>
+          <p class="masthead-lede">Short, careful writing on polymer science, organic chemistry and applied chemistry — from a group of friends who spend too long at the bench.</p>
+          <div class="masthead-stats" id="mastheadStats"></div>
+        </div>
+
+        <figure class="masthead-figure" aria-hidden="true">
+          <svg class="lattice" id="lattice" viewBox="0 0 420 360" focusable="false"></svg>
+          <figcaption class="lattice-caption">Crosslinked network, idealised</figcaption>
+        </figure>
+      </header>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track" id="tickerTrack"></div>
+      </div>
+
+      <div class="explore-controls">
+        <div class="filter-row" id="filterRow" role="group" aria-label="Filter posts by topic"></div>
+        <div class="control-right">
+          <label class="sort-control">
+            <span class="visually-hidden">Sort posts</span>
+            <select id="sortSelect">
+              <option value="new">Newest first</option>
+              <option value="old">Oldest first</option>
+              <option value="short">Quickest read</option>
+            </select>
+          </label>
+          <button class="view-toggle" type="button" id="viewToggle" aria-pressed="false">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="6" height="6"/><rect x="11" y="3" width="6" height="6"/><rect x="3" y="11" width="6" height="6"/><rect x="11" y="11" width="6" height="6"/></svg>
+            <span class="view-toggle-label">Grid</span>
+          </button>
+        </div>
+      </div>
+
+      <p class="result-count" id="resultCount" aria-live="polite"></p>
+
+      <div class="post-grid" id="postGrid"></div>
+
+      <div class="empty-state" id="exploreEmpty" hidden>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="21" cy="21" r="13"/><line x1="31" y1="31" x2="41" y2="41"/></svg>
+        <p>Nothing under that label yet.</p>
+        <button type="button" class="link-button" id="clearFilters">Show everything</button>
+      </div>
+
+      <section class="explore-foot">
+        <div class="foot-note">
+          <p class="kicker">How it is made</p>
+          <p>Every article is a Markdown file in this repository. Photographs and clips live in Google Drive and are pulled in on demand, so the text stays in Git and the heavy files stay out of it.</p>
+          <a class="arrow-link" href="#/bond">Write one with us<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a>
+        </div>
+        <ol class="timeline" id="timeline"></ol>
+      </section>
     </section>
 
-    <section id="resultPanel" class="result-panel" aria-label="Polymer search result" aria-live="polite" hidden>
-      <div id="detailPanel" class="detail-panel"></div>
+    <!-- ============ THE NETWORK ============ -->
+    <section class="page" data-page="network" hidden>
+      <header class="masthead masthead-compact">
+        <p class="kicker"><span class="kicker-dot"></span>The Network</p>
+        <h1 class="masthead-title">Who writes here</h1>
+        <p class="masthead-lede">Crosslinking joins separate chains into one network. That is roughly what this is: separate people, separate fields, one place to publish. Pick a node to trace the connections.</p>
+      </header>
+
+      <div class="network-layout">
+        <div class="network-graph-wrap">
+          <svg class="network-graph" id="networkGraph" viewBox="0 0 640 460" role="img" aria-label="Diagram of the writers and the topics that link them"></svg>
+          <div class="graph-toolbar">
+            <p class="graph-caption" id="graphCaption">Each line is a shared topic between two writers.</p>
+            <button class="link-button" type="button" id="graphReset">Reset view</button>
+          </div>
+        </div>
+        <ul class="writer-list" id="writerList"></ul>
+      </div>
+
+      <div class="contact-block" id="contactBlock"></div>
+    </section>
+
+    <!-- ============ BOND WITH US ============ -->
+    <section class="page" data-page="bond" hidden>
+      <header class="masthead masthead-compact">
+        <p class="kicker"><span class="kicker-dot"></span>Bond With Us</p>
+        <h1 class="masthead-title">Write with us</h1>
+        <p class="masthead-lede">We publish one piece a week. If you work in chemistry, or in a field that touches it, we would like to hear what you find interesting. Build a pitch below — it opens in your mail app.</p>
+      </header>
+
+      <div class="bond-layout">
+        <form class="pitch-form" id="pitchForm" novalidate>
+          <div class="form-head">
+            <p class="kicker">Pitch builder</p>
+            <p class="form-sub">Four fields. We read everything, and reply within a week.</p>
+          </div>
+
+          <fieldset class="field-group">
+            <legend>What is it about?</legend>
+            <div class="chip-options" id="topicOptions" role="radiogroup" aria-label="Topic"></div>
+          </fieldset>
+
+          <div class="field-grid">
+            <label class="field">
+              <span class="field-label">Your name</span>
+              <input type="text" id="pitchName" name="name" autocomplete="name" required placeholder="Ada Lovelace">
+            </label>
+            <label class="field">
+              <span class="field-label">Email</span>
+              <input type="email" id="pitchEmail" name="email" autocomplete="email" required placeholder="you@lab.edu">
+            </label>
+          </div>
+
+          <label class="field">
+            <span class="field-label">The idea, in one or two sentences</span>
+            <textarea id="pitchIdea" name="idea" rows="4" required maxlength="480" placeholder="Why does every plastic bag eventually tear along one line? Short answer: the tie chains know where they are."></textarea>
+            <span class="field-meta"><span id="ideaCount">0</span>/480</span>
+          </label>
+
+          <label class="field">
+            <span class="field-label">Anything we should read first? <span class="field-optional">Optional</span></span>
+            <input type="text" id="pitchRefs" name="refs" placeholder="A paper, a preprint, a thread — or nothing at all">
+          </label>
+
+          <div class="form-actions">
+            <button class="button button-solid" type="submit" id="pitchSubmit">
+              Open in mail
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg>
+            </button>
+            <button class="button button-ghost" type="button" id="pitchCopy">Copy the pitch</button>
+            <button class="button button-quiet" type="button" id="pitchReset">Start over</button>
+          </div>
+          <p class="form-status" id="pitchStatus" role="status" aria-live="polite"></p>
+        </form>
+
+        <aside class="bond-aside">
+          <div class="aside-block">
+            <p class="kicker">What we publish</p>
+            <ul class="plain-list">
+              <li><strong>1,200–2,000 words.</strong> Long enough to say something, short enough to finish.</li>
+              <li><strong>One idea, properly.</strong> A mechanism, a material, a measurement, a mistake.</li>
+              <li><strong>Figures you can defend.</strong> Original plots and photographs, in colour.</li>
+            </ul>
+          </div>
+          <div class="aside-block">
+            <p class="kicker">What we do not</p>
+            <ul class="plain-list">
+              <li>Press releases, or anything a marketing team wrote.</li>
+              <li>Claims without a measurement, or a citation to one.</li>
+              <li>Hype. "Revolutionary" is a red flag, not a compliment.</li>
+            </ul>
+          </div>
+          <div class="aside-block aside-block-inverse">
+            <p class="kicker">Prefer email?</p>
+            <a class="mail-link" id="bondMail" href="mailto:farbodfarjadichem@gmail.com">farbodfarjadichem@gmail.com</a>
+            <button class="link-button light" type="button" id="copyMail">Copy address</button>
+          </div>
+        </aside>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <span class="footer-mark">repeat<span>/</span>unit</span>
-    <p>Study references only · Verify structures and current prices with primary sources.</p>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <p class="footer-mark">Cross<span>/</span>Linked</p>
+        <p class="footer-note">Written by chemists, for anyone curious. Structures and mechanisms are checked against primary literature before we publish.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="#/explore">Explore</a>
+        <a href="#/network">The Network</a>
+        <a href="#/bond">Bond With Us</a>
+      </nav>
+      <div class="footer-meta">
+        <p class="footer-kicker">Text in Git · Media in Drive</p>
+        <p class="footer-year" id="footerYear"></p>
+      </div>
+    </div>
   </footer>
+
+  <div class="article-view" id="articleView" role="dialog" aria-modal="true" aria-labelledby="articleTitle" hidden>
+    <div class="article-bar">
+      <button class="back-button" type="button" id="articleBack">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11 5 L6 10 L11 15"/></svg>
+        <span>All posts</span>
+      </button>
+      <span class="article-bar-title" id="articleBarTitle"></span>
+      <span class="article-read" id="articleRead"></span>
+    </div>
+    <div class="article-scroll" id="articleScroll">
+      <article class="article" id="articleBody"></article>
+      <nav class="article-next" id="articleNext" aria-label="More posts"></nav>
+    </div>
+  </div>
 </body>
 </html>

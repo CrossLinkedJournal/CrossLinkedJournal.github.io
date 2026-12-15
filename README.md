@@ -1,57 +1,154 @@
-# Repeat / Unit — Polymer Field Guide
+# CrossLinked — a weekly chemistry journal
 
-A small, responsive polymer-chemistry website for looking up common commodity, engineering, and specialty polymers. It includes idealized repeat-unit notation, empirical repeat formulae, common monomers, a polymerization-route explanation, and broad indicative resin-price ranges.
+A small, responsive journal on polymer science, organic chemistry and applied chemistry. Three pages — **Explore**, **The Network**, **Bond With Us** — plus a full-text command palette, a reading view for every article, and a pitch builder.
 
-## Run locally in VS Code
+The site is plain HTML, CSS and JavaScript. No build step, no framework, no packages to install.
 
-This is a plain HTML/CSS/JavaScript site: it has no build step and no packages to install.
+## The idea: text in Git, media in Drive
 
-1. Install [Visual Studio Code](https://code.visualstudio.com/) and Python 3 if they are not already installed.
-2. In VS Code, choose **File → Open Folder…** and open the `Polymer Atlas` project folder.
-3. Choose **Terminal → New Terminal**.
-4. Start a local web server:
-   - macOS/Linux: `python3 -m http.server 8000`
-   - Windows: `py -m http.server 8000`
-5. Open **http://localhost:8000** in a browser. Keep the terminal running while you use the site; press **Ctrl+C** in that terminal to stop it.
+This repository is set up so that **article text lives in GitHub and photographs and video live in Google Drive**.
 
-You can also open `index.html` directly, but using the local server is recommended so the live online lookup behaves consistently.
+- **Text** is a Markdown file in `posts/`, committed to this repository. Every article is readable without any media: open `posts/<slug>.md`.
+- **Media** (photos, clips, scans) is uploaded to Google Drive and linked by file ID. It never enters Git.
 
-## Publish at FarbodFarjadi.github.io
+A post with no Drive media still looks finished. The site draws a deterministic diagram for each article in the house palette, derived from its topic and slug.
 
-The site files have been uploaded to the public repository [FarbodFarjadi/FarbodFarjadi.github.io](https://github.com/FarbodFarjadi/FarbodFarjadi.github.io). The repository name is the GitHub Pages user-site name, so its free address is `https://farbodfarjadi.github.io/`.
+## Running locally
 
-One-time activation is still needed in GitHub:
+```sh
+python3 -m http.server 8000
+```
 
-1. Sign in to the `FarbodFarjadi` GitHub account and open [the repository's Pages settings](https://github.com/FarbodFarjadi/FarbodFarjadi.github.io/settings/pages).
+Open [http://localhost:8000](http://localhost:8000). (Opening `index.html` straight from Finder works except for one thing: the browser blocks reading `posts/*.md` over `file://`, so the article bodies will not load. Use the local server.)
+
+## Adding an article
+
+1. Create `posts/my-new-piece.md` in Markdown. It needs no front matter.
+2. Add a record to the `POSTS` array in `posts/posts.js`:
+
+   ```js
+   {
+     slug: "my-new-piece",            // must match the .md file name
+     title: "…",
+     deck: "One or two sentences shown on the card and at the top of the article.",
+     topic: "Polymer Physics",         // one of the topics in the filter row
+     authors: ["farbod", "mina"],      // ids from WRITERS
+     date: "2026-12-18",               // YYYY-MM-DD
+     read: 8,                          // minutes
+     featured: false,                  // true pins it as the wide card
+     keywords: ["gel point", "epoxy"],  // feeds the palette's search
+     cover: {
+       drive: "1AbCdEfGhIjKlMnOp",      // Google Drive file ID, or "" for a drawn cover
+       alt: "What the picture shows, for screen readers",
+       caption: "Caption printed under the cover inside the article."
+     }
+   }
+   ```
+
+3. Commit both files and push to `main`. GitHub Pages republishes on the push.
+
+## Adding a writer
+
+Add an entry to `WRITERS` in `posts/posts.js` with `id`, `name`, `role`, `initials`, `bio`, and `topics`. Writers appear on **The Network** page, in the article bylines, in the command palette, and in the graph.
+
+## Adding media from Google Drive
+
+1. Upload the photo or the clip to your Google Drive account.
+2. Right-click the file → **Share** → **General access** → **Anyone with the link**.
+3. Copy the link. It looks like
+   `https://drive.google.com/file/d/1AbCdEfGhIjKlMnOpQrStUv/view?usp=sharing`.
+   The **file ID** is the long part between `/d/` and `/view`.
+4. Paste that ID into one of three places:
+
+   - **As a post's cover:** the `cover.drive` field in `posts/posts.js`.
+   - **Inside an article's text:** anywhere in the `.md` file,
+
+     ```
+     {{drive-image: 1AbCdEfGhIjKlMnOp | Caption shown under the picture | 1600}}
+     {{drive-video: 1AbCdEfGhIjKlMnOp | Caption shown under the clip}}
+     ```
+
+     The width (`1600`) is optional and is the size requested from Drive's image service.
+   - **As a gallery:** write two or three `drive-image` lines in a row; each renders as its own figure.
+
+Images are requested from Drive's public thumbnail endpoint (`https://drive.google.com/thumbnail?id=FILE_ID&sz=w1600`) and framed in a card labelled *Google Drive*. Videos are embedded from Drive's preview player (`https://drive.google.com/file/d/FILE_ID/preview`).
+
+### What to expect from Drive hosting
+
+- **Images** load anywhere, including the published GitHub Pages site, as long as the file is shared as *Anyone with the link*.
+- **Videos** play in Drive's embedded preview. Drive may cap the resolution or downscale the stream for free accounts, and some browsers block the preview in an iframe unless you are signed in to Drive. For anything that must play reliably for everyone, export a compressed MP4, keep it in a public Drive folder, and link it directly — or keep the clip short (under a minute) and test it in a private window.
+- **Drive is not a CDN.** Expect a slower first paint on image-heavy pages. That is the trade for keeping large files out of Git.
+
+Nothing breaks if a Drive file is missing or private: the card falls back to the drawn cover, and an inline image shows a broken-image frame in place of the picture.
+
+## How the site is built
+
+| File | What it holds |
+| --- | --- |
+| `index.html` | The three pages, the header, the palette, the article view, the footer. |
+| `styles.css` | Palette, type, layout, motion, responsive rules. |
+| `app.js` | Routing, the Explore grid, the command palette, the article renderer, the network graph, the pitch builder. |
+| `posts/posts.js` | The `WRITERS` and `POSTS` arrays — the whole content index. |
+| `posts/*.md` | The text of each article. |
+| `assets/marked.min.js` | Markdown parser, vendored so the site has no external dependencies. |
+| `assets/raleway-*.woff2`, `fonts/*.ttf` | Typefaces, served from this repository. |
+
+### The palette
+
+| | |
+| --- | --- |
+| `#E4EEEA` | mint — page background, ink on dark |
+| `#A9CDB8` | sage — highlights, hairlines, the palette's selection |
+| `#3E8E7E` | teal — links, labels, the second voice in the diagrams |
+| `#123B36` | ink — text, buttons, the dark panels |
+
+### The type
+
+- **Anthropic Serif Web** — headlines, article text, the brand.
+- **Raleway** — interface, labels, cards, navigation.
+- **Anthropic Mono Variable** — kickers, dates, counts, keyboard hints.
+
+## Keyboard and interactions
+
+| Action | Key or gesture |
+| --- | --- |
+| Open search | `⌘K` or `Ctrl+K`, or `/` anywhere outside a field |
+| Move through results | `↑` `↓` |
+| Open the highlighted result | `↵` |
+| Close search or the article | `Esc` |
+| Read a post | click a card, a timeline entry, or a graph node |
+| Trace a writer's links | click a node on **The Network** |
+
+Search covers titles, decks, topics, writers, keywords, and the full prose of every article (the Markdown files are fetched and indexed when the page loads).
+
+## Publishing at FarbodFarjadi.github.io
+
+The site files belong to the public repository [FarbodFarjadi/FarbodFarjadi.github.io](https://github.com/FarbodFarjadi/FarbodFarjadi.github.io), whose free address is `https://farbodfarjadi.github.io/`.
+
+One-time activation in GitHub:
+
+1. Sign in to `FarbodFarjadi` and open [the repository's Pages settings](https://github.com/FarbodFarjadi/FarbodFarjadi.github.io/settings/pages).
 2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Select branch **main** and folder **/(root)**, then click **Save**.
-4. Wait for GitHub Pages to finish publishing. The Pages settings screen shows the deployment status and the live URL, `https://farbodfarjadi.github.io/`.
+3. Select branch **main** and folder **/(root)**, then **Save**.
+4. Wait for the deployment to finish. The settings screen shows the live URL.
 
-This GitHub-provided address and static hosting are free; it is not a separately purchased custom domain. A custom domain such as `www.example.com` normally requires buying that domain. The repository is public, so its source code is public too. This static site needs no build step or server.
+### Publishing a change
+
+```sh
+git add -A
+git commit -m "Describe the change"
+git push
+```
+
+GitHub Pages republishes automatically after the push. Monitor it under **Actions** or **Settings → Pages**.
 
 ## Google Search
 
-Google may discover the site automatically, but inclusion and ranking are not guaranteed. After the site is live, open [Google Search Console](https://search.google.com/search-console/about), add the URL-prefix property `https://farbodfarjadi.github.io/`, and complete its verification steps. Then submit `https://farbodfarjadi.github.io/sitemap.xml` under **Sitemaps** and use **URL Inspection → Request indexing** for the home page. Crawling may take days or weeks. Search Console is free.
+Google may discover the site on its own; inclusion and ranking are not guaranteed. After the site is live, add the URL-prefix property `https://farbodfarjadi.github.io/` in [Google Search Console](https://search.google.com/search-console/about), complete verification, submit `https://farbodfarjadi.github.io/sitemap.xml` under **Sitemaps**, and use **URL Inspection → Request indexing** for the home page. Crawling takes days to weeks.
 
-The polymer details are generated in the browser after a visitor searches, so Google may index the home page without indexing each polymer result as a separate search landing page. The current site has no distinct URL per polymer.
-
-## How to control and update the site
-
-- **Change the text or page structure:** edit `index.html` in VS Code.
-- **Change colors, spacing, typography, or layout:** edit `styles.css`.
-- **Add or edit a polymer:** edit the `POLYMERS` array near the top of `app.js`. Copy one record and update its unique `id`, `name`, `short`, `aliases`, `category`, formula, repeat unit, monomers, route, price, and `wikiTitle`. Use `commodity`, `engineering`, or `specialty` for `category`.
-- **Update price estimates:** edit that polymer record's `price` and `priceNote` in `app.js`. These are manually maintained estimate bands, not live prices.
-- **Preview changes:** run `python3 -m http.server 8000` in the VS Code terminal and open `http://localhost:8000/`.
-- **Publish from VS Code:** in the project folder's terminal, stage changed files, commit, then push to `main`. Example: `git add app.js && git commit -m "Update polymer data" && git push`. GitHub Pages republishes automatically after the push.
-- **Edit without Git commands:** on GitHub, open a file, click the pencil icon, make the edit, and commit it to `main`; Pages will publish that commit too.
-- **Monitor publishing:** open the repository's **Actions** tab or **Settings → Pages**.
-- **Undo a change:** revert its commit in the repository history or restore the earlier file contents, then commit and push again.
-
-The live Wikipedia overview and outbound research/supplier searches need an internet connection.
+Articles now have their own addresses (`#/post/<slug>`), but the `#` fragment is not a separate page to a crawler. If individual articles need to be indexed as landing pages, the next step is real paths (one HTML file per post, or a prerender step), not a change to the content files.
 
 ## Data notes
 
-- The Wikipedia excerpt is fetched live from its public API and is provided only as an orientation.
-- The built-in formulae, repeat-unit descriptions, monomers, and route notes are concise study-guide references. For copolymers, thermosets, and route-dependent polymers, a single formula or route may not apply.
-- Price bands are broad illustrative estimates in USD/kg, not a live market feed or supplier quote. Resin grade, region, volume, and date can change the price substantially; use the supplier-search link to check current prices.
-- Confirm chemical details against primary literature and supplier technical data before citing, designing, or purchasing.
+- The formulae, mechanisms and numbers in the articles are study-guide writing. Confirm anything you plan to cite, design with, or purchase against the original papers and supplier data sheets.
+- Drive media is served by Google, not by this repository. If you move, rename, or unshare a file, the ID in `posts/posts.js` or in the post's Markdown stops resolving.
