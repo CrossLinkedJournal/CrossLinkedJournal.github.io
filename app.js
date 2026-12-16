@@ -495,7 +495,6 @@
     $("#mastheadStats").innerHTML = stats
       .map(([v, l]) => `<div class="stat"><span class="stat-value">${v}</span><span class="stat-label">${l}</span></div>`)
       .join("");
-    $("#issueNumber").textContent = String(7).padStart(2, "0");
   }
 
   function buildTicker() {
