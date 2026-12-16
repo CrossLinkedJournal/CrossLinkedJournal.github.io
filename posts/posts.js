@@ -21,52 +21,51 @@ window.WRITERS = [
   {
     id: "farbod",
     name: "Farbod Farjadi",
-    role: "Chain dynamics, network theory",
+    role: "M.Sc. Student in Polymer Chemistry",
     initials: "FF",
-    bio: "Works on how chains move when they cannot move freely. Started this page because the group chat was getting out of hand.",
+    bio: "Writes on polymer physics, gelation and the rheology of networks.",
     topics: ["Polymer Physics", "Rheology"]
   },
   {
-    id: "mina",
-    name: "Mina Sarraf",
-    role: "Synthesis and catalysis",
-    initials: "MS",
-    bio: "Bench chemist. Believes most 'new materials' announcements are one good control experiment away from a retraction.",
+    id: "saeed",
+    name: "Saeed Abdollahpour",
+    role: "M.Sc. Student in Organic Chemistry",
+    initials: "SA",
+    bio: "Writes on organic synthesis, catalysis and how reactions behave at scale.",
     topics: ["Organic Synthesis", "Processing"]
   },
   {
-    id: "yusuf",
-    name: "Yusuf Demir",
-    role: "Processing, extrusion, scale-up",
-    initials: "YD",
-    bio: "Spends his days inside a twin-screw extruder and his evenings explaining why the lab result did not survive the pilot line.",
-    topics: ["Processing", "Polymer Physics"]
+    id: "mohammad",
+    name: "Mohammad Naseri",
+    role: "M.Sc. Student in Applied Chemistry",
+    initials: "MN",
+    bio: "Writes on processing, extrusion and the chemistry of bio-based feedstocks.",
+    topics: ["Processing", "Bio-based"]
   },
   {
-    id: "leila",
-    name: "Leila Ansari",
-    role: "Thermal analysis and NMR",
-    initials: "LA",
-    bio: "Runs the instruments everyone argues with. Has strong opinions about heating rates and stronger ones about baselines.",
-    topics: ["Characterisation"]
-  },
-  {
-    id: "tara",
-    name: "Tara Ghasemi",
-    role: "Conductive and electroactive polymers",
-    initials: "TG",
-    bio: "Interested in what happens to a polymer when you ask it to carry current for ten thousand cycles.",
-    topics: ["Electrochemistry", "Characterisation"]
-  },
-  {
-    id: "nima",
-    name: "Nima Rahmani",
-    role: "Bio-based feedstocks · guest",
-    initials: "NR",
-    bio: "Pulping chemist by training. Joins us occasionally to argue that lignin deserves better than being burned.",
-    topics: ["Bio-based"]
+    id: "kiarash",
+    name: "Kiarash Kia Ahmadi",
+    role: "M.Sc. Student in Physical Chemistry",
+    initials: "KK",
+    bio: "Writes on thermal analysis, spectroscopy and conductive polymers.",
+    topics: ["Characterisation", "Electrochemistry"]
   }
 ];
+
+/* Guest writers appear in the "Guest Writers" panel on The Network page
+   and nowhere else: no graph node, no byline. Add an entry with the same
+   shape as a WRITERS entry, e.g.
+
+   window.GUEST_WRITERS = [
+     {
+       id: "guest-name",
+       name: "Full Name",
+       role: "Affiliation, one line",
+       initials: "FN"
+     }
+   ];
+*/
+window.GUEST_WRITERS = [];
 
 window.POSTS = [
   {
@@ -74,7 +73,7 @@ window.POSTS = [
     title: "The gel point is a kind of accident",
     deck: "Nothing dramatic happens to a molecule at gelation. The liquid simply stops being able to flow, all at once, and the reason is arithmetic rather than chemistry.",
     topic: "Polymer Physics",
-    authors: ["farbod", "mina"],
+    authors: ["farbod", "saeed"],
     date: "2026-12-11",
     read: 9,
     featured: true,
@@ -90,7 +89,7 @@ window.POSTS = [
     title: "DSC has a personality, and it is nervous",
     deck: "The glass transition is not a temperature. It is a rate, pretending to be a temperature, measured by an instrument that is quietly arguing with itself.",
     topic: "Characterisation",
-    authors: ["leila"],
+    authors: ["kiarash"],
     date: "2026-12-04",
     read: 8,
     keywords: ["DSC", "glass transition", "Tg", "heating rate", "enthalpy relaxation", "thermal analysis", "calibration"],
@@ -105,7 +104,7 @@ window.POSTS = [
     title: "Why every plastic bag tears along one line",
     deck: "Look at a torn carrier bag and you are looking at a structural record of how the film was drawn. The tear is not a failure of the material. It is a map of it.",
     topic: "Polymer Physics",
-    authors: ["farbod", "yusuf"],
+    authors: ["farbod", "mohammad"],
     date: "2026-11-27",
     read: 6,
     keywords: ["tie chains", "polyethylene", "film", "tear", "orientation", "crazing", "blown film", "machine direction"],
@@ -120,7 +119,7 @@ window.POSTS = [
     title: "The extruder is a reactor you cannot see into",
     deck: "Everyone treats the extruder as a pipe with a heater on it. It is a continuous reactor with a residence time distribution, and the distribution is the whole story.",
     topic: "Processing",
-    authors: ["yusuf"],
+    authors: ["mohammad"],
     date: "2026-11-20",
     read: 10,
     keywords: ["extrusion", "twin-screw", "residence time distribution", "degradation", "scale-up", "compounding", "reactive extrusion"],
@@ -135,7 +134,7 @@ window.POSTS = [
     title: "One catalyst, two prices",
     deck: "The same organotin compound that makes a polyurethane foam cure in ninety seconds will also make a regulator write you a letter. What the alternatives cost, honestly.",
     topic: "Organic Synthesis",
-    authors: ["mina"],
+    authors: ["saeed"],
     date: "2026-11-13",
     read: 9,
     keywords: ["organotin", "dibutyltin dilaurate", "catalysis", "polyurethane", "PLA", "ring-opening polymerization", "stannous octoate", "REACH"],
@@ -150,7 +149,7 @@ window.POSTS = [
     title: "Lignin is not waste, it is a puzzle somebody took apart",
     deck: "About a third of what a tree is made of gets burned for heat. The chemistry to do better has existed for decades. The problem is that the bonds are not all the same bond.",
     topic: "Bio-based",
-    authors: ["nima", "mina"],
+    authors: ["mohammad", "saeed"],
     date: "2026-11-06",
     read: 11,
     keywords: ["lignin", "kraft", "beta-O-4", "reductive catalytic fractionation", "biorefinery", "aromatic", "depolymerisation"],
@@ -165,7 +164,7 @@ window.POSTS = [
     title: "Conductive polymers have an unhappy adolescence",
     deck: "Forty years after the Nobel, a conductive polymer still wants to be a metal and still behaves like a wet sponge. The gap between those two things is where the field actually lives.",
     topic: "Electrochemistry",
-    authors: ["tara"],
+    authors: ["kiarash"],
     date: "2026-10-30",
     read: 7,
     keywords: ["PEDOT:PSS", "polyaniline", "doping", "conductivity", "stability", "electrochromic", "bipolaron"],

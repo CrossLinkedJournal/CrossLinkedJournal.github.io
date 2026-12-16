@@ -1220,6 +1220,31 @@
     });
   }
 
+  function wireGuestWriters() {
+    const section = $("#guestToggle").closest(".guest-writers");
+    const toggle = $("#guestToggle");
+    const count = $("#guestCount");
+    const guests = window.GUEST_WRITERS || [];
+    count.textContent = String(guests.length);
+    $("#guestPanelInner").innerHTML = guests.length
+      ? guests
+          .map(
+            (w) => `<div class="guest-item">
+            <span class="writer-avatar">${escapeHtml(w.initials)}</span>
+            <span>
+              <span class="writer-name">${escapeHtml(w.name)}</span>
+              <span class="writer-role">${escapeHtml(w.role)}</span>
+            </span>
+          </div>`
+          )
+          .join("")
+      : `<p class="guest-empty">No guest writers yet. Names appear here as they join.</p>`;
+    toggle.addEventListener("click", () => {
+      const open = section.classList.toggle("is-open");
+      toggle.setAttribute("aria-expanded", String(open));
+    });
+  }
+
   function buildContactBlock() {
     const mail = "farbodfarjadichem@gmail.com";
     $("#contactBlock").innerHTML = `<div>
@@ -1375,6 +1400,7 @@
     wirePalette();
     wireArticle();
     wireNetwork();
+    wireGuestWriters();
     buildContactBlock();
     wireBond();
 
