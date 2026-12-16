@@ -121,13 +121,15 @@ Nothing breaks if a Drive file is missing or private: the card falls back to the
 
 Search covers titles, decks, topics, writers, keywords, and the full prose of every article (the Markdown files are fetched and indexed when the page loads).
 
-## Publishing at FarbodFarjadi.github.io
+## Publishing at CrossLinkedJournal.github.io
 
-The site files belong to the public repository [FarbodFarjadi/FarbodFarjadi.github.io](https://github.com/FarbodFarjadi/FarbodFarjadi.github.io), whose free address is `https://farbodfarjadi.github.io/`.
+The site files belong to the public repository [CrossLinkedJournal/CrossLinkedJournal.github.io](https://github.com/CrossLinkedJournal/CrossLinkedJournal.github.io), whose free address is `https://crosslinkedjournal.github.io/`.
+
+Because GitHub serves a user site only from a repository named exactly `<username>.github.io`, the repository name follows the account name. If the account is renamed, rename the repository to match and update `origin`, `sitemap.xml` and `robots.txt`.
 
 One-time activation in GitHub:
 
-1. Sign in to `FarbodFarjadi` and open [the repository's Pages settings](https://github.com/FarbodFarjadi/FarbodFarjadi.github.io/settings/pages).
+1. Sign in to `CrossLinkedJournal` and open [the repository's Pages settings](https://github.com/CrossLinkedJournal/CrossLinkedJournal.github.io/settings/pages).
 2. Under **Build and deployment**, choose **Deploy from a branch**.
 3. Select branch **main** and folder **/(root)**, then **Save**.
 4. Wait for the deployment to finish. The settings screen shows the live URL.
@@ -144,7 +146,7 @@ GitHub Pages republishes automatically after the push. Monitor it under **Action
 
 ## Google Search
 
-Google may discover the site on its own; inclusion and ranking are not guaranteed. After the site is live, add the URL-prefix property `https://farbodfarjadi.github.io/` in [Google Search Console](https://search.google.com/search-console/about), complete verification, submit `https://farbodfarjadi.github.io/sitemap.xml` under **Sitemaps**, and use **URL Inspection → Request indexing** for the home page. Crawling takes days to weeks.
+Google may discover the site on its own; inclusion and ranking are not guaranteed. After the site is live, add the URL-prefix property `https://crosslinkedjournal.github.io/` in [Google Search Console](https://search.google.com/search-console/about), complete verification, submit `https://crosslinkedjournal.github.io/sitemap.xml` under **Sitemaps**, and use **URL Inspection → Request indexing** for the home page. Crawling takes days to weeks.
 
 Articles now have their own addresses (`#/post/<slug>`), but the `#` fragment is not a separate page to a crawler. If individual articles need to be indexed as landing pages, the next step is real paths (one HTML file per post, or a prerender step), not a change to the content files.
 
