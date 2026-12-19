@@ -28,11 +28,21 @@ window.WRITERS = [
   },
   {
     id: "saeed",
-    name: "Saeed Abdollahpour",
-    role: "M.Sc. Student in Organic Chemistry",
-    initials: "SA",
-    bio: "Writes on organic synthesis, catalysis and how reactions behave at scale.",
-    topics: ["Organic Synthesis", "Processing"]
+    name: "Saeed Abdollahpour Aroshaki",
+    role: "M.Sc. Student in Organic Chemistry at Tarbiat Modares University",
+    initials: "SAA",
+    bio: "Research interests include Organic Synthesis, Electrochemical Organic Synthesis, Photochemical Reactions, and Catalysis. Also interested in Biochemistry, particularly Synthetic Chemical Biology and Peptide Engineering.",
+    topics: ["Organic Synthesis", "Electrochemistry", "Photochemistry", "Catalysis", "Biochemistry"],
+    specialties: [
+      "Organic Synthesis",
+      "Electrochemical Organic Synthesis",
+      "Photochemical Reactions",
+      "Catalysis",
+      "Biochemistry",
+      "Synthetic Chemical Biology",
+      "Peptide Engineering"
+    ],
+    linkedin: "https://www.linkedin.com/in/saeed-abdollahpour-9a900137a?utm_source=share_via&utm_content=profile&utm_medium=member_ios"
   },
   {
     id: "mohammad",
