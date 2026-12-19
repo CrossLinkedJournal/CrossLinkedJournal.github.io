@@ -20,11 +20,21 @@
 window.WRITERS = [
   {
     id: "farbod",
-    name: "Farbod Farjadi",
-    role: "M.Sc. Student in Polymer Chemistry",
-    initials: "FF",
-    bio: "Writes on polymer physics, gelation and the rheology of networks.",
-    topics: ["Polymer Physics", "Rheology"]
+    name: "Seyed Farbod Farjadi",
+    role: "M.Sc. Student in Polymer Chemistry at the University of Tehran",
+    initials: "SFF",
+    bio: "Interested in nanotechnology, organic synthesis, polymer science, and polymer engineering, with a focus on micromotors and nanomotors for drug delivery applications.",
+    topics: ["Nanotechnology", "Organic Synthesis", "Polymer Science", "Polymer Engineering"],
+    specialties: [
+      "Nanotechnology",
+      "Organic Synthesis",
+      "Polymer Science",
+      "Polymer Engineering",
+      "Micromotors",
+      "Nanomotors",
+      "Drug Delivery Applications"
+    ],
+    linkedin: "https://www.linkedin.com/in/farbodfarjadi/"
   },
   {
     id: "saeed",
