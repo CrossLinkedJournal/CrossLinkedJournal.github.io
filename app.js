@@ -47,6 +47,7 @@
     });
 
   const writerById = (id) => (window.WRITERS || []).find((w) => w.id === id);
+  const networkName = (writer) => writer.graphName || writer.name.split(" ")[0];
 
   const authorNames = (ids) =>
     ids.map((id) => (writerById(id) || { name: id }).name);
@@ -1053,10 +1054,8 @@
   }
 
   function sharedTopics(a, b) {
-    const pa = posts().filter((p) => p.authors.includes(a.id));
-    const pb = posts().filter((p) => p.authors.includes(b.id));
-    const ta = new Set(pa.map((p) => p.topic));
-    const shared = pb.filter((p) => ta.has(p.topic)).map((p) => p.topic);
+    const aFields = new Set(a.specialties || a.topics || []);
+    const shared = (b.specialties || b.topics || []).filter((field) => aFields.has(field));
     const together = posts().filter((p) => p.authors.includes(a.id) && p.authors.includes(b.id));
     return {
       topics: Array.from(new Set(shared)),
@@ -1130,7 +1129,7 @@
         <circle class="node-halo" cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="${(r + 11).toFixed(1)}"/>
         <circle class="node-ring" cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="${r.toFixed(1)}"/>
         <circle class="node-core" cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="${(r * 0.36).toFixed(1)}"/>
-        <text class="node-label" x="${n.x.toFixed(1)}" y="${(n.y + labelDy).toFixed(1)}">${escapeHtml(n.name.split(" ")[0])}</text>
+        <text class="node-label" x="${n.x.toFixed(1)}" y="${(n.y + labelDy).toFixed(1)}">${escapeHtml(networkName(n))}</text>
       </g>`;
     });
 
@@ -1193,8 +1192,8 @@
         .map((w) => ({ w, s: sharedTopics(active, w) }))
         .filter((x) => x.s.topics.length || x.s.together.length);
       caption.textContent = linked.length
-        ? `${active.name} shares ${linked.map((x) => x.w.name.split(" ")[0]).join(", ")}'s topics.`
-        : `${active.name} writes alone so far.`;
+        ? `${networkName(active)} shares ${linked.map((x) => networkName(x.w)).join(", ")}'s fields.`
+        : `${networkName(active)} writes alone so far.`;
     } else {
       caption.textContent = "Each line is a shared topic between two writers.";
     }

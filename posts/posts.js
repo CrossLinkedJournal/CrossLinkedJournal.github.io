@@ -21,6 +21,7 @@ window.WRITERS = [
   {
     id: "farbod",
     name: "Seyed Farbod Farjadi",
+    graphName: "Farbod",
     role: "M.Sc. Student in Polymer Chemistry at University of Tehran",
     initials: "SFF",
     bio: "Interested in nanotechnology, organic synthesis, polymer science, and polymer engineering, with a focus on micromotors and nanomotors for drug delivery applications.",
@@ -39,6 +40,7 @@ window.WRITERS = [
   {
     id: "saeed",
     name: "Saeed Abdollahpour Aroshaki",
+    graphName: "Saeed",
     role: "M.Sc. Student in Organic Chemistry at Tarbiat Modares University",
     initials: "SAA",
     bio: "Research interests include Organic Synthesis, Electrochemical Organic Synthesis, Photochemical Reactions, and Catalysis. Also interested in Biochemistry, particularly Synthetic Chemical Biology and Peptide Engineering.",
@@ -57,6 +59,7 @@ window.WRITERS = [
   {
     id: "mohammad",
     name: "Seyed Mohammad Naseri",
+    graphName: "Mohammad",
     role: "M.Sc. Student in Applied Chemistry at Kharazmi University",
     initials: "SMN",
     bio: "Research focus on Polymer Science and Membrane Technology, particularly the fabrication, modification, and characterization of polymeric membranes for gas separation applications. Currently interested in mixed-matrix membranes (MMMs), polymer blending, and the development of functional materials to enhance gas permeability and separation selectivity.",
@@ -78,6 +81,7 @@ window.WRITERS = [
   {
     id: "kiarash",
     name: "Kiarash Kiaahmadi Delijani",
+    graphName: "Kiarash",
     role: "M.Sc. Student in Physical Chemistry at University of Tehran",
     initials: "KK",
     bio: "Interested in Computational Chemistry, particularly Molecular Dynamics (MD) Simulations, Molecular Docking, and Quantum Simulations. Also interested in Artificial Intelligence and Machine Learning, especially their applications in computational chemistry and molecular modeling.",
