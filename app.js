@@ -499,11 +499,11 @@
 
   function buildTicker() {
     const list = posts();
-    const bits = [];
-    list.slice(0, 5).forEach((p) => bits.push(p.topic));
-    bits.push("Gel point", "Residence time", "Tie chains", "Drive-hosted media", "One piece a week");
+    const bits = list.slice(0, 5).map((post) => post.topic);
+    bits.push("Research fields", "Polymer Science", "Membrane Technology", "Chemistry & Tech", "Applied Chemistry");
     const items = bits.map((b) => `<span class="ticker-item">${escapeHtml(b)}</span>`).join("");
     $("#tickerTrack").innerHTML = items + items;
+    $(".ticker").hidden = list.length === 0;
   }
 
   function buildFilters() {
@@ -531,9 +531,17 @@
 
   function renderPosts() {
     const grid = $("#postGrid");
+    const allPosts = posts();
+    const hasPosts = allPosts.length > 0;
     const list = sortedPosts();
     const empty = $("#exploreEmpty");
     const count = $("#resultCount");
+
+    $(".ticker").hidden = !hasPosts;
+    $(".explore-controls").hidden = !hasPosts;
+    count.hidden = !hasPosts;
+    $("#timeline").hidden = !hasPosts;
+    $(".explore-foot").classList.toggle("is-empty", !hasPosts);
 
     grid.classList.toggle("is-list", state.view === "list");
     $("#viewToggle").setAttribute("aria-pressed", String(state.view === "list"));
@@ -545,9 +553,14 @@
 
     if (!list.length) {
       grid.innerHTML = "";
+      empty.classList.toggle("is-waiting", !hasPosts);
+      $("#emptyMessage").textContent = hasPosts ? "Nothing under that label yet." : "posts will appear here soon";
+      $("#clearFilters").hidden = !hasPosts;
       empty.hidden = false;
       return;
     }
+    empty.classList.remove("is-waiting");
+    $("#clearFilters").hidden = false;
     empty.hidden = true;
 
     grid.innerHTML = list

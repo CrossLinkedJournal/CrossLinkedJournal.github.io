@@ -70,7 +70,7 @@
       <div class="palette-body">
         <p class="palette-group-label" id="paletteGroupLabel">Recent</p>
         <ul class="palette-results" id="paletteResults" role="listbox" aria-label="Search results"></ul>
-        <p class="palette-empty" id="paletteEmpty" hidden>No matches. Try "gel point", "DSC", or a writer's name.</p>
+        <p class="palette-empty" id="paletteEmpty" hidden>No matches. Try a topic, material, or writer's name.</p>
       </div>
       <p class="palette-hint" id="paletteHint">
         <kbd>↑</kbd><kbd>↓</kbd> to move · <kbd>↵</kbd> to open · <kbd>Esc</kbd> to close
@@ -129,7 +129,7 @@
 
       <div class="empty-state" id="exploreEmpty" hidden>
         <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="21" cy="21" r="13"/><line x1="31" y1="31" x2="41" y2="41"/></svg>
-        <p>Nothing under that label yet.</p>
+        <p id="emptyMessage">posts will appear here soon</p>
         <button type="button" class="link-button" id="clearFilters">Show everything</button>
       </div>
 
@@ -212,7 +212,7 @@
 
           <label class="field">
             <span class="field-label">The idea, in one or two sentences</span>
-            <textarea id="pitchIdea" name="idea" rows="4" required maxlength="480" placeholder="Why does every plastic bag eventually tear along one line? Short answer: the tie chains know where they are."></textarea>
+            <textarea id="pitchIdea" name="idea" rows="4" required maxlength="480" placeholder="What question, result, or research idea would you like to share?"></textarea>
             <span class="field-meta"><span id="ideaCount">0</span>/480</span>
           </label>
 

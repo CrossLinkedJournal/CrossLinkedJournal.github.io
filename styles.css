@@ -746,6 +746,11 @@ input, textarea, select {
   mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
 }
+.ticker[hidden],
+.explore-controls[hidden],
+.result-count[hidden],
+.timeline[hidden],
+.empty-state [hidden] { display: none; }
 .ticker-track {
   display: flex;
   gap: 0;
@@ -1125,6 +1130,8 @@ input, textarea, select {
   stroke-linecap: round;
 }
 .empty-state p { margin: 0 0 0.8rem; }
+.empty-state.is-waiting svg { display: none; }
+.empty-state.is-waiting p { margin: 0; }
 
 /* ---------- explore foot ---------- */
 
@@ -1136,6 +1143,7 @@ input, textarea, select {
   padding-top: clamp(2rem, 4vw, 3rem);
   border-top: 1px solid var(--line);
 }
+.explore-foot.is-empty { grid-template-columns: minmax(0, 1fr); }
 
 .foot-note p:not(.kicker) {
   margin: 0.9rem 0 1.4rem;

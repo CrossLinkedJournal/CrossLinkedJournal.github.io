@@ -32,11 +32,11 @@ Open [http://localhost:8000](http://localhost:8000). (Opening `index.html` strai
      title: "…",
      deck: "One or two sentences shown on the card and at the top of the article.",
      topic: "Polymer Physics",         // one of the topics in the filter row
-     authors: ["farbod", "mina"],      // ids from WRITERS
+     authors: ["farbod", "kiarash"],   // ids from WRITERS
      date: "2026-12-18",               // YYYY-MM-DD
      read: 8,                          // minutes
      featured: false,                  // true pins it as the wide card
-     keywords: ["gel point", "epoxy"],  // feeds the palette's search
+     keywords: ["membranes", "gas separation"], // feeds the palette's search
      cover: {
        drive: "1AbCdEfGhIjKlMnOp",      // Google Drive file ID, or "" for a drawn cover
        alt: "What the picture shows, for screen readers",
