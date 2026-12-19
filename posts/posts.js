@@ -21,7 +21,7 @@ window.WRITERS = [
   {
     id: "farbod",
     name: "Seyed Farbod Farjadi",
-    role: "M.Sc. Student in Polymer Chemistry at the University of Tehran",
+    role: "M.Sc. Student in Polymer Chemistry at University of Tehran",
     initials: "SFF",
     bio: "Interested in nanotechnology, organic synthesis, polymer science, and polymer engineering, with a focus on micromotors and nanomotors for drug delivery applications.",
     topics: ["Nanotechnology", "Organic Synthesis", "Polymer Science", "Polymer Engineering"],
