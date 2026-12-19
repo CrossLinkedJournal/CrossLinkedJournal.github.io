@@ -36,11 +36,24 @@ window.WRITERS = [
   },
   {
     id: "mohammad",
-    name: "Mohammad Naseri",
-    role: "M.Sc. Student in Applied Chemistry",
-    initials: "MN",
-    bio: "Writes on processing, extrusion and the chemistry of bio-based feedstocks.",
-    topics: ["Processing", "Bio-based"]
+    name: "Seyed Mohammad Naseri",
+    role: "M.Sc. Student in Applied Chemistry at Kharazmi University",
+    initials: "SMN",
+    bio: "Research focus on Polymer Science and Membrane Technology, particularly the fabrication, modification, and characterization of polymeric membranes for gas separation applications. Currently interested in mixed-matrix membranes (MMMs), polymer blending, and the development of functional materials to enhance gas permeability and separation selectivity.",
+    topics: ["Processing", "Bio-based"],
+    specialties: [
+      "Polymer Science",
+      "Membrane Technology",
+      "Polymeric Membrane Fabrication",
+      "Membrane Modification",
+      "Membrane Characterization",
+      "Gas Separation",
+      "Mixed-Matrix Membranes (MMMs)",
+      "Polymer Blending",
+      "Functional Materials",
+      "Gas Permeability",
+      "Separation Selectivity"
+    ]
   },
   {
     id: "kiarash",
