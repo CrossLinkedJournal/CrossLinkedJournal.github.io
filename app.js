@@ -1166,7 +1166,10 @@
     hoverWriter(state.writer);
 
     $$(".writer-item").forEach((item) => {
-      item.classList.toggle("is-active", item.dataset.id === state.writer);
+      const active = item.dataset.id === state.writer;
+      item.classList.toggle("is-active", active);
+      const button = $(".writer-button", item);
+      if (button) button.setAttribute("aria-expanded", String(active));
     });
 
     const caption = $("#graphCaption");
@@ -1189,6 +1192,10 @@
     list.innerHTML = (window.WRITERS || [])
       .map((w) => {
         const count = writerPostCount(w.id);
+        const specialties = w.specialties || w.topics || [];
+        const linkedin = w.linkedin
+          ? `<a class="writer-linkedin" href="${escapeHtml(w.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>`
+          : "";
         return `<li class="writer-item" data-id="${w.id}">
           <button class="writer-button" type="button" aria-expanded="false" aria-controls="wd-${w.id}">
             <span class="writer-avatar">${escapeHtml(w.initials)}</span>
@@ -1201,9 +1208,11 @@
           <div class="writer-detail" id="wd-${w.id}">
             <div class="writer-detail-inner">
               <p class="writer-bio">${escapeHtml(w.bio)}</p>
+              <p class="writer-detail-label">Fields of specification</p>
               <div class="writer-topics">
-                ${(w.topics || []).map((t) => `<span class="writer-topic">${escapeHtml(t)}</span>`).join("")}
+                ${specialties.map((t) => `<span class="writer-topic">${escapeHtml(t)}</span>`).join("")}
               </div>
+              ${linkedin}
             </div>
           </div>
         </li>`;

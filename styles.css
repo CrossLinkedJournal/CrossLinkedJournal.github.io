@@ -1356,6 +1356,14 @@ input, textarea, select {
   line-height: 1.6;
   color: var(--ink-70);
 }
+.writer-detail-label {
+  margin: 0 0 0.35rem 2.95rem;
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-52);
+}
 .writer-topics {
   margin: 0 0 0.9rem 2.95rem;
   display: flex;
@@ -1372,6 +1380,19 @@ input, textarea, select {
   border-radius: 3px;
   color: var(--ink-52);
 }
+.writer-linkedin {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0 0 1rem 2.95rem;
+  padding-bottom: 0.12rem;
+  border-bottom: 1px solid rgba(62, 142, 126, 0.4);
+  color: var(--teal);
+  font-size: 0.76rem;
+  font-weight: 600;
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+.writer-linkedin:hover { color: var(--ink); border-color: var(--ink); }
 
 /* ---------- guest writers ---------- */
 
@@ -2274,7 +2295,7 @@ input, textarea, select {
   .filter-chip { font-size: 0.76rem; padding: 0.38rem 0.68rem; }
   .masthead-stats { gap: 0.5rem 1.2rem; }
   .article-bar-title { display: none; }
-  .writer-bio, .writer-topics { margin-left: 0; }
+  .writer-bio, .writer-detail-label, .writer-topics, .writer-linkedin { margin-left: 0; }
   .palette { padding-top: 1rem; align-items: flex-start; }
   .palette-panel { border-radius: var(--radius); }
   .article-body > p, .article-body > ul, .article-body > ol { max-width: none; }

@@ -49,7 +49,7 @@ Open [http://localhost:8000](http://localhost:8000). (Opening `index.html` strai
 
 ## Adding a writer
 
-Add an entry to `WRITERS` in `posts/posts.js` with `id`, `name`, `role`, `initials`, `bio`, and `topics`. Writers appear on **The Network** page, in the article bylines, in the command palette, and in the graph.
+Add an entry to `WRITERS` in `posts/posts.js` with `id`, `name`, `role`, `initials`, `bio`, and `topics`. Optional `specialties` and `linkedin` fields appear in the writer's expandable profile. Writers appear on **The Network** page, in the article bylines, in the command palette, and in the graph.
 
 ## Adding media from Google Drive
 

@@ -44,11 +44,21 @@ window.WRITERS = [
   },
   {
     id: "kiarash",
-    name: "Kiarash Kia Ahmadi",
-    role: "M.Sc. Student in Physical Chemistry",
+    name: "Kiarash Kiaahmadi Delijani",
+    role: "M.Sc. Student in Physical Chemistry at University of Tehran",
     initials: "KK",
-    bio: "Writes on thermal analysis, spectroscopy and conductive polymers.",
-    topics: ["Characterisation", "Electrochemistry"]
+    bio: "Interested in Computational Chemistry, particularly Molecular Dynamics (MD) Simulations, Molecular Docking, and Quantum Simulations. Also interested in Artificial Intelligence and Machine Learning, especially their applications in computational chemistry and molecular modeling.",
+    topics: ["Characterisation", "Electrochemistry"],
+    specialties: [
+      "Computational Chemistry",
+      "Molecular Dynamics (MD) Simulations",
+      "Molecular Docking",
+      "Quantum Simulations",
+      "Artificial Intelligence",
+      "Machine Learning",
+      "Molecular Modeling"
+    ],
+    linkedin: "https://www.linkedin.com/in/kiarash-kiaahmadi?utm_source=share_via&utm_content=profile&utm_medium=member_android"
   }
 ];
 
